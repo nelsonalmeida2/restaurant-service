@@ -23,7 +23,7 @@ spring:
     # -----------------------------------------------------------------
     consumer:
       # Não precisa de 'bootstrap-servers' aqui, usa o de cima
-      group-id: product-service-group
+      group-id: restaurant-service-group
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       properties:

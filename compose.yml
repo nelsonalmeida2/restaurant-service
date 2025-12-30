@@ -16,12 +16,12 @@ services:
   flyway:
     image: flyway/flyway:11.12
     depends_on:
-      product_db:
+      restaurant_db:
         condition: service_healthy
     volumes:
       - ./migrations:/flyway/sql
     command: >
-      -url=jdbc:postgresql://$POSTGRES_DB:5432/$POSTGRES_DB
+      -url=jdbc:postgresql://restaurant_db:5432/$POSTGRES_DB
       -user=$POSTGRES_USER
       -password=$POSTGRES_PASSWORD
       migrate
@@ -34,7 +34,7 @@ services:
       context: .
       dockerfile: Dockerfile
     depends_on:
-      product_db:
+      restaurant_db:
         condition: service_healthy
     env_file: ".env"
     ports:
@@ -51,7 +51,7 @@ services:
     restart: always
     env_file: ".env"
     depends_on:
-      product_db:
+      restaurant_db:
         condition: service_healthy
     ports:
       - "7777:80"

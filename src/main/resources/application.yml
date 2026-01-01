@@ -4,39 +4,31 @@ server:
 spring:
   application:
     name: ${APPLICATION_NAME}
-  kafka:
-    # -----------------------------------------------------------------
-    # Propriedade Central - Usada por Producer, Consumer e Admin
-    # -----------------------------------------------------------------
-    bootstrap-servers: kafka:9092
 
-    # -----------------------------------------------------------------
-    # Bloco do Producer
-    # -----------------------------------------------------------------
+  # -----------------------------------------------------------------
+  # Configuração Kafka
+  # -----------------------------------------------------------------
+  kafka:
+    bootstrap-servers: kafka:9092
     producer:
-      # Não precisa de 'bootstrap-servers' aqui, usa o de cima
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-
-    # -----------------------------------------------------------------
-    # Bloco do Consumer
-    # -----------------------------------------------------------------
     consumer:
-      # Não precisa de 'bootstrap-servers' aqui, usa o de cima
       group-id: restaurant-service-group
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       properties:
         spring.json.trusted.packages: "*"
         spring.json.use.type.headers: false
-        spring.json.value.default.type: java.lang.String
     listener:
       missing-topics-fatal: false
-      ack-mode: MANUAL_IMMEDIATE
+      # REMOVIDO: ack-mode: MANUAL_IMMEDIATE (Agora é automático)
 
-
+  # -----------------------------------------------------------------
+  # Base de Dados
+  # -----------------------------------------------------------------
   datasource:
-    url: jdbc:postgresql://${POSTGRES_DB}:5432/${POSTGRES_DB}
+    url: jdbc:postgresql://restaurant_db:5432/${POSTGRES_DB}
     username: ${POSTGRES_USER}
     password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
@@ -59,6 +51,7 @@ feign:
 
 logging:
   level:
+    pt.ulusofona.cd.restaurant: DEBUG
     pt.ulusofona.cd.store.shared.client: DEBUG
     feign: DEBUG
 
@@ -77,3 +70,10 @@ springdoc:
   swagger-ui:
     path: /swagger-ui.html
 
+# -----------------------------------------------------------------
+# Tópicos de Eventos
+# -----------------------------------------------------------------
+reservation:
+  events:
+    reservation-confirmed-events: reservation-confirmed-events-topic
+    reservation-cancelled-events: reservation-cancelled-events-topic

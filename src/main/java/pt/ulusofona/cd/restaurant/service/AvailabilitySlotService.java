@@ -33,7 +33,6 @@ public class AvailabilitySlotService {
             throw new IllegalArgumentException("A hora de fim deve ser posterior à hora de início.");
         }
 
-        // Validação de Sobreposição (Overlap)
         List<AvailabilitySlot> existingSlots = availabilitySlotRepository.findByRestaurantIdAndDate(restaurantId, request.getDate());
 
         boolean hasOverlap = existingSlots.stream().anyMatch(slot ->
@@ -61,5 +60,40 @@ public class AvailabilitySlotService {
         return availabilitySlotRepository.findByRestaurantIdAndDate(restaurantId, date).stream()
                 .map(AvailabilitySlotMapper::toResponse)
                 .collect(Collectors.toList());
+    }
+
+    @Transactional
+    public void occupySeats(UUID slotId, int numberOfPeople) {
+        AvailabilitySlot slot = availabilitySlotRepository.findById(slotId)
+                .orElseThrow(() -> new RuntimeException("Slot não encontrado para o ID: " + slotId));
+
+        int currentSeats = slot.getSeatsAvailable();
+        int newSeats = currentSeats - numberOfPeople;
+
+        if (newSeats < 0) {
+            // Isto é um caso crítico: Overbooking!
+            throw new IllegalStateException("ERRO CRÍTICO: Tentativa de overbooking. Lugares disponíveis: "
+                    + currentSeats + ", Solicitados: " + numberOfPeople);
+        }
+
+        slot.setSeatsAvailable(newSeats);
+        availabilitySlotRepository.save(slot);
+    }
+
+    @Transactional
+    public void freeUpSeats(UUID slotId, int numberOfPeople, String reason) {
+        AvailabilitySlot slot = availabilitySlotRepository.findById(slotId)
+                .orElseThrow(() -> new RuntimeException("Slot não encontrado para o ID: " + slotId));
+
+        int currentSeats = slot.getSeatsAvailable();
+        int maxCapacity = slot.getCapacity();
+        int newSeats = currentSeats + numberOfPeople;
+
+        if (newSeats > maxCapacity) {
+            newSeats = maxCapacity;
+        }
+
+        slot.setSeatsAvailable(newSeats);
+        availabilitySlotRepository.save(slot);
     }
 }

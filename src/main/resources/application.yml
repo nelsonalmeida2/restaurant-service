@@ -73,7 +73,7 @@ springdoc:
 # -----------------------------------------------------------------
 # Tópicos de Eventos
 # -----------------------------------------------------------------
-reservation:
+restaurant:
   events:
-    reservation-confirmed-events: reservation-confirmed-events-topic
-    reservation-cancelled-events: reservation-cancelled-events-topic
+    reservation-confirmed: reservation-confirmed-events-topic
+    reservation-cancelled: reservation-cancelled-events-topic

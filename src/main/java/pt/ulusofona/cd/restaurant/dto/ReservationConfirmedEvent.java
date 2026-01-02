@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Data
@@ -13,7 +13,7 @@ import java.util.UUID;
 public class ReservationConfirmedEvent {
     private UUID reservationId;
     private UUID restaurantId;
-    private UUID slotId;
-    private LocalDate date;
+    private LocalDateTime scheduledAt;
     private Integer numberOfPeople;
+    private String customerEmail;
 }

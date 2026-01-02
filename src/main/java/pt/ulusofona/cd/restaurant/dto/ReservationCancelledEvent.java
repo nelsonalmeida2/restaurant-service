@@ -13,8 +13,9 @@ import java.util.UUID;
 public class ReservationCancelledEvent {
     private UUID reservationId;
     private UUID restaurantId;
-    private UUID slotId;
+    private LocalDateTime scheduledAt;
     private Integer numberOfPeople;
+    private String customerEmail;
     private String reason;
     private LocalDateTime cancelDate;
 }

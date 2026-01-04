@@ -47,4 +47,17 @@ public class AvailabilitySlotController {
         boolean isAvailable = availabilitySlotService.hasAvailability(restaurantId, date, partySize);
         return ResponseEntity.ok(isAvailable);
     }
+
+
+    // --- NOVO ENDPOINT PARA LIBERTAR LUGARES ---
+    @PostMapping("/{restaurantId}/availability/release")
+    public ResponseEntity<Void> releaseSeats(
+            @PathVariable UUID restaurantId,
+            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime date,
+            @RequestParam("partySize") int partySize) {
+
+        availabilitySlotService.freeUpSeats(restaurantId, date, partySize, "Cancellation/Release via API");
+
+        return ResponseEntity.ok().build();
+    }
 }

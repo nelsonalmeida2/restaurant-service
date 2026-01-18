@@ -7,12 +7,12 @@
         <version>3.4.4</version>
         <relativePath/>
     </parent>
-    <groupId>pt.ulusofona.cd</groupId>
+    <groupId>pt.nelsonalmeida</groupId>
     <artifactId>product-service</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
-    <name>Product Service</name>
-    <description>Product management microservice</description>
+    <name>Restaurant Service</name>
+    <description>Restaurant, Menu and Slot management microservice</description>
     <properties>
         <java.version>23</java.version>
         <spring-cloud.version>2024.0.0</spring-cloud.version>
